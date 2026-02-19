@@ -61,5 +61,19 @@
         "requiresTemplateOptions":  true,
         "requiresKey":  true,
         "requiresDataSource":  true
+    },
+    {
+        "key":  "textInput",
+        "templateOptions":  {
+                                "label":  "Reporting only",
+                                "required":  true,
+                                "minLength":  1,
+                                "readonly":  true
+                            },
+        "type":  "input",
+        "summaryVisibility":  "Show",
+        "requiresTemplateOptions":  true,
+        "requiresKey":  true,
+        "requiresDataSource":  false
     }
 ]

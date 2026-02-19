@@ -1,6 +1,6 @@
 #######################################################################
 # Template: HelloID SA Powershell data source
-# Name: AD-user-generate-table-report-never-logged-on
+# Name: AD-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On
 # Date: 17-02-2026
 #######################################################################
 
@@ -60,3 +60,4 @@ try {
     # exit # use when using multiple try/catch and the script must stop
 }
 #endregion lookup
+
