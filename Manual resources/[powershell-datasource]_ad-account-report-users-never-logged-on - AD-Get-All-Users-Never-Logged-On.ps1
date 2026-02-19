@@ -33,7 +33,7 @@ $searchOUs = $AdUsersReportOu
 try {
     $actionMessage = "querying AD for users that have never logged on"
     $filter = {logonCount -eq 0 -and (-not(lastLogonTimeStamp -like "*"))}
-    $properties = "CanonicalName", "Displayname", "UserPrincipalName", "SamAccountName", "Department", "Title", "Enabled"
+    $properties = "CanonicalName", "Displayname", "UserPrincipalName", "Department", "Title", "Enabled"
     
     $ous = $searchOUs -split ';'
     $result = foreach($item in $ous) {
@@ -46,7 +46,7 @@ try {
     
     if($resultCount -gt 0){
         foreach($r in $result){
-            $returnObject = @{CanonicalName=$r.CanonicalName; Displayname=$r.Displayname; UserPrincipalName=$r.UserPrincipalName; SamAccountName=$r.SamAccountName; Department=$r.Department; Title=$r.Title; Enabled=$r.Enabled;}
+            $returnObject = @{CanonicalName=$r.CanonicalName; Displayname=$r.Displayname; UserPrincipalName=$r.UserPrincipalName; Department=$r.Department; Title=$r.Title; Enabled=$r.Enabled;}
             Write-output $returnObject
         }
     } else {

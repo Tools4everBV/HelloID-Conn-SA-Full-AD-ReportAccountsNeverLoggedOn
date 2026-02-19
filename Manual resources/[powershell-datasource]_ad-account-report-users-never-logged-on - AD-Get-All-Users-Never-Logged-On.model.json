@@ -20,10 +20,6 @@
         "type":  0
     },
     {
-        "key":  "SamAccountName",
-        "type":  0
-    },
-    {
         "key":  "Title",
         "type":  0
     }

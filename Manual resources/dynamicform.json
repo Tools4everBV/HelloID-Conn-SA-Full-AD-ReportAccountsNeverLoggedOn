@@ -17,7 +17,7 @@
                                 "grid":  {
                                              "columns":  [
                                                              {
-                                                                 "headerName":  "CanonicalName",
+                                                                 "headerName":  "Canonical Name",
                                                                  "field":  "CanonicalName"
                                                              },
                                                              {
@@ -25,7 +25,7 @@
                                                                  "field":  "Displayname"
                                                              },
                                                              {
-                                                                 "headerName":  "UserPrincipalName",
+                                                                 "headerName":  "User Principal Name",
                                                                  "field":  "UserPrincipalName"
                                                              },
                                                              {
