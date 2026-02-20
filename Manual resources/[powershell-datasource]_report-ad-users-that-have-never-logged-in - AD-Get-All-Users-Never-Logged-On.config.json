@@ -1,0 +1,4 @@
+{
+    "name":  "report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On",
+    "runInCloud":  false
+}

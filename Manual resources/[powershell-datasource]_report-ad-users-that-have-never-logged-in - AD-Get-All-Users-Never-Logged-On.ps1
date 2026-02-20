@@ -1,6 +1,6 @@
 #######################################################################
 # Template: HelloID SA Powershell data source
-# Name: AD-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On
+# Name: report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On
 # Date: 17-02-2026
 #######################################################################
 

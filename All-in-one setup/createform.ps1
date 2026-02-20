@@ -7,7 +7,7 @@ $portalUrl = "https://CUSTOMER.helloid.com"
 $apiKey = "API_KEY"
 $apiSecret = "API_SECRET"
 $delegatedFormAccessGroupNames = @("") #Only unique names are supported. Groups must exist!
-$delegatedFormCategories = @("Reporting","Active Directory") #Only unique names are supported. Categories will be created if not exists
+$delegatedFormCategories = @("Active Directory","Reporting") #Only unique names are supported. Categories will be created if not exists
 $script:debugLogging = $false #Default value: $false. If $true, the HelloID resource GUIDs will be shown in the logging
 $script:duplicateForm = $false #Default value: $false. If $true, the HelloID resource names will be changed to import a duplicate Form
 $script:duplicateFormSuffix = "_tmp" #the suffix will be added to all HelloID resource names to generate a duplicate form with different resource names
@@ -323,11 +323,11 @@ foreach ($item in $globalHelloIDVariables) {
 
 
 <# Begin: HelloID Data sources #>
-<# Begin: DataSource "ad-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On" #>
+<# Begin: DataSource "report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On" #>
 $tmpPsScript = @'
 #######################################################################
 # Template: HelloID SA Powershell data source
-# Name: AD-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On
+# Name: report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On
 # Date: 17-02-2026
 #######################################################################
 
@@ -397,20 +397,20 @@ $tmpInput = @'
 '@ 
 $dataSourceGuid_0 = [PSCustomObject]@{} 
 $dataSourceGuid_0_Name = @'
-ad-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On
+report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On
 '@ 
 Invoke-HelloIDDatasource -DatasourceName $dataSourceGuid_0_Name -DatasourceType "4" -DatasourceInput $tmpInput -DatasourcePsScript $tmpPsScript -DatasourceModel $tmpModel -DataSourceRunInCloud "False" -returnObject ([Ref]$dataSourceGuid_0) 
-<# End: DataSource "ad-account-report-users-never-logged-on | AD-Get-All-Users-Never-Logged-On" #>
+<# End: DataSource "report-ad-users-that-have-never-logged-in | AD-Get-All-Users-Never-Logged-On" #>
 <# End: HelloID Data sources #>
 
-<# Begin: Dynamic Form "AD account - report users never logged on" #>
+<# Begin: Dynamic Form "Report - AD users that have never logged in" #>
 $tmpSchema = @"
 [{"templateOptions":{},"type":"markdown","summaryVisibility":"Show","body":"The following report will show local AD accounts that have never logged on. Please wait while the data is loading...\n\nAfter loading, you can use the download button to download the report to CSV.","requiresTemplateOptions":false,"requiresKey":false,"requiresDataSource":false},{"key":"grid","templateOptions":{"label":"Results","grid":{"columns":[{"headerName":"Canonical Name","field":"CanonicalName"},{"headerName":"Displayname","field":"Displayname"},{"headerName":"User Principal Name","field":"UserPrincipalName"},{"headerName":"Department","field":"Department"},{"headerName":"Title","field":"Title"},{"headerName":"Enabled","field":"Enabled"}],"height":500,"rowSelection":"single"},"dataSourceConfig":{"dataSourceGuid":"$dataSourceGuid_0","input":{"propertyInputs":[]}},"useFilter":true,"useDefault":false,"allowCsvDownload":true},"type":"grid","summaryVisibility":"Hide element","requiresTemplateOptions":true,"requiresKey":true,"requiresDataSource":true},{"key":"textInput","templateOptions":{"label":"Reporting only","required":true,"minLength":1,"readonly":true},"type":"input","summaryVisibility":"Show","requiresTemplateOptions":true,"requiresKey":true,"requiresDataSource":false}]
 "@ 
 
 $dynamicFormGuid = [PSCustomObject]@{} 
 $dynamicFormName = @'
-AD account - report users never logged on
+Report - AD users that have never logged in
 '@ 
 Invoke-HelloIDDynamicForm -FormName $dynamicFormName -FormSchema $tmpSchema  -returnObject ([Ref]$dynamicFormGuid) 
 <# END: Dynamic Form #>
@@ -467,12 +467,12 @@ $delegatedFormCategoryGuids = (ConvertTo-Json -InputObject $delegatedFormCategor
 <# Begin: Delegated Form #>
 $delegatedFormRef = [PSCustomObject]@{guid = $null; created = $null} 
 $delegatedFormName = @'
-AD account - report users never logged on
+Report - AD users that have never logged in
 '@
 $tmpTask = @'
-{"name":"AD account - report users never logged on","script":"# No tasks are performed","runInCloud":false}
+{"name":"Report - AD users that have never logged in","script":"# No tasks are performed","runInCloud":false}
 '@ 
 
-Invoke-HelloIDDelegatedForm -DelegatedFormName $delegatedFormName -DynamicFormGuid $dynamicFormGuid -AccessGroups $delegatedFormAccessGroupGuids -Categories $delegatedFormCategoryGuids -UseFaIcon "True" -FaIcon "fa fa-file-text-o" -task $tmpTask -returnObject ([Ref]$delegatedFormRef) 
+Invoke-HelloIDDelegatedForm -DelegatedFormName $delegatedFormName -DynamicFormGuid $dynamicFormGuid -AccessGroups $delegatedFormAccessGroupGuids -Categories $delegatedFormCategoryGuids -UseFaIcon "True" -FaIcon "fa fa-list" -task $tmpTask -returnObject ([Ref]$delegatedFormRef) 
 <# End: Delegated Form #>
 
