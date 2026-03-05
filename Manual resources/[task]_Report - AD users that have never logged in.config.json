@@ -1,0 +1,4 @@
+{
+    "name":  "Report - AD users that have never logged in",
+    "runInCloud":  false
+}
