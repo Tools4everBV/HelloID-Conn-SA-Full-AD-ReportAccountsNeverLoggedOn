@@ -27,9 +27,9 @@ This HelloID Service Automation Delegated Form provides an Active Directory repo
 
 The following user-defined variables are used by the connector.
 
-| Setting         | Description                                                                                     | Mandatory |
-|-----------------|-------------------------------------------------------------------------------------------------|-----------|
-| AdUsersReportOu | Semicolon-separated list of AD OUs to search for accounts (e.g., "OU=Users,DC=domain,DC=local") | Yes       |
+| Setting          | Description                                                                                     | Mandatory |
+|------------------|-------------------------------------------------------------------------------------------------|-----------|
+| AdReportSearchOu | Semicolon-separated list of AD OUs to search for accounts (e.g., "OU=Users,DC=domain,DC=local") | Yes       |
 
 ## Remarks
 
@@ -37,7 +37,7 @@ The following user-defined variables are used by the connector.
 - **Never Logged On Accounts**: The report specifically identifies accounts where `logonCount` equals 0 and `lastLogonTimeStamp` is not set. This helps identify dormant accounts that were created but never used.
 
 ### Performance Considerations
-- **Multiple OU Search**: The data source searches through multiple OUs as specified in the `AdUsersReportOu` variable. If you have a large Active Directory environment with many OUs, consider limiting the scope to improve performance.
+- **Multiple OU Search**: The data source searches through multiple OUs as specified in the `AdReportSearchOu` variable. If you have a large Active Directory environment with many OUs, consider limiting the scope to improve performance.
 
 ### CSV Download Feature
 - **Client-Side Download**: The form includes a CSV download button that allows users to export the report data directly from their browser without requiring server-side file generation.
